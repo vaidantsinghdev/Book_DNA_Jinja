@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Book Twins - BookDNA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="topbar">
+            <div class="d-flex align-items-center justify-content-between  gap-4">
+                <img src="assets/svgs/logo.svg" alt="BookDNA" class="logo">
+                <button class="btn btn-feedback">Give Feedback</button>
+                <button class="btn btn-outline-secondary d-md-none" id="sidebarToggle" aria-label="Open menu">☰</button>
+                </div>
+                    <div class="search-bar d-flex align-items-center">
+                        <span class="search-icon">🔍</span>
+                        <input type="search" class="form-control" placeholder="Search books...">
+                    </div>
+                <div class="topbar-actions d-flex align-items-center gap-2">
+                    <button class="btn btn-success btn-sm">+ Add TBR</button>
+                    <button class="btn btn-secondary btn-sm">+ Log Read</button>
+                    <div class="avatar-placeholder">👤</div>
+                </div>
+            </header>
+    <div class="app-shell">
+        <!-- Icon Rail -->
+        <aside class="nav-rail d-none d-md-flex">
+            <div class="nav-rail-item" title="My TBR">
+              <img src="assets/svgs/myTBR.svg" alt="myTBR" />
+              <span>My TBR</span>
+            </div>
+            <div class="nav-rail-item" title="My Log">
+               <img src="assets/svgs/mylog.svg" alt="mylog" />
+               <span>My Log</span>
+            </div>
+            <div class="nav-rail-item" title="Folders">
+               <img src="assets/svgs/folders.svg" alt="folders" />
+               <span>Folders</span>
+            </div>
+            <div class="nav-rail-item" title="My Book DNA">
+               <img src="assets/svgs/my_book_dna.svg" alt="My Book DNA" />
+               <span>My Book DNA</span>
+            </div>
+            <div class="nav-rail-item active" title="My Book Twins">
+                <img src="assets/svgs/my_books_twins.svg" alt="My Book Twins" />
+                <span>My Book Twins</span>
+            </div>
+            <div class="nav-rail-item" title="Stats">
+             <img src="assets/svgs/Stats.svg" alt="Stats" />
+                <span>Stats</span>
+            </div>
+        </aside>
+
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header d-flex align-items-center justify-content-between">
+                <span class="sidebar-title">My Book Twins</span>
+                <button class="btn btn-link p-0 sidebar-close d-md-none" aria-label="Close menu">✕</button>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="sidebar-section">
+                    <a href="#" class="sidebar-item active">
+                      <img src="assets/svgs/folder_fill.svg" alt="Stats" />
+                    <span>My Book Twins</span>
+                    </a>
+                    <a href="#" class="sidebar-item">
+                      <img src="assets/svgs/folder_fill.svg" alt="Stats" />
+                      <span>Science Fiction Book Twins</span>
+                    </a>
+                    <a href="#" class="sidebar-item">
+                     <img src="assets/svgs/folder_fill.svg" alt="Stats" />
+                     <span>Historical Fiction Book Twins</span>
+                    </a>
+                    <a href="#" class="sidebar-item">
+                      <img src="assets/svgs/folder_fill.svg" alt="Stats" />
+                      <span>Astronomy Book Twins</span>
+                    </a>
+                    <a href="#" class="sidebar-item">
+                       <img src="assets/svgs/folder_fill.svg" alt="Stats" />
+                      <span>Dark Academia Book Twins</span>
+                   </a>
+                   <span class="sidebar-footer">
+                   Unlock more once you read 10 books within that category.
+                   </span>
+                </div>
+            </nav>
+            
+        </aside>
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+        <div class="content-area">
+            <main class="main-content">
+                <!-- Title Section -->
+                <div class="title-section">
+                    <h1 class="page-title">
+                        My Book Twins
+                        <span class="badge m-0">Beta version {{ beta_version }}</span>
+                    </h1>
+                    <p class="explanation-text">
+                        How does this work: A Book Twin is someone who loves the books you love, and dislikes the books you dislike.
+                    </p>
+                </div>
+
+                <!-- Statistics Section -->
+                <div class="stats-section mb-5">
+                    <div class="stats-cards">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                            <img src="assets/svgs/books_analyzed.svg" />
+                            </div>
+                            <div>
+                                <div class="stat-value">{{ stats.books_analyzed }}</div>
+                                <div class="stat-label">books analyzed</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                              <img src="assets/svgs/calander.svg" />
+                            </div>
+                            <div>
+                                <div class="stat-label">{{ stats.next_update_date }} ({{ stats.time_until_update }})</div>
+                                <div class="stat-sub">next Book Twin update</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div>
+                                <div class="stat-value upgrade-value">Upgrade to Pro</div>
+                                <div class="stat-label">for real-time updates and unlimited twins.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="service-explanation">
+                        We analyzed the <b>{{ stats.books_analyzed }} </b> books in your log to find other readers who love what you love and dislike what you dislike. As we grow, your matches will improve, and your book recommendations will keep improving. We are on a quest to find you books you will love!
+                    </p>
+                    <p class="privacy-note">
+                       <img src="assets/svgs/lock.svg" />  Privacy: Your reading data is fully anonymized.
+                    </p>
+                </div>
+
+                <!-- Meet Your Book Twins Section -->
+                <div class="book-twins-section mb-5">
+                    <h2 class="section-title mb-4">Meet your {{ book_twins|length }} Book Twins</h2>
+                    <p class="section-description mb-4">
+                        These are your closest Book DNA matches (they love what you love, and dislike what you dislike).
+                    </p>
+
+                    <div class="book-twins-list" id="bookTwinsList">
+                        {% for twin in book_twins %}
+                        <div class="book-twin-card mb-4 {% if loop.index > 3 %}twin-hidden{% endif %}" data-twin-index="{{ loop.index }}">
+                            <div class="twin-header d-flex justify-content-between align-items-start">
+                                <div class="twin-first-header" >
+                                    <h3 class="twin-title">⚔️ Book Twin #{{ loop.index }}</h3>
+                                    <div class="twin-meta">
+                                        <span class="dna-match">
+                                          <span>DNA match: {{ twin.dna_match }}</span>
+                                         <img src="assets/svgs/high.svg"  />
+                                        </span>
+                                        <span class="matching-books ms-2">{{ twin.matching_books_count }} matching books</span>
+                                                 <div class="twin-head-stats d-flex align-items-center gap-2">
+                                        {% if twin.loved_books_count %}
+                                        <span class="chip chip-crown">👑 x{{ twin.loved_books_count }}</span>
+                                        {% endif %}
+                                        {% if twin.disliked_books_count %}
+                                        <span class="chip chip-heart">❤️ x{{ twin.disliked_books_count }}</span>
+                                        {% endif %}
+                                        {% if twin.neutral_books_count %}
+                                        <span class="chip chip-neutral">🖤{{ twin.neutral_books_count }}</span>
+                                        {% endif %}
+                                    </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center gap-3">
+                           
+                                    <span class="btn  btn-sm see-matches-btn">
+                                        See all {{ twin.matching_books_count }} matches
+                                    </button>
+                                    <button class="btn btn-link p-0 twin-toggle" aria-expanded="true" aria-label="Collapse twin">
+                                        <span class="twin-toggle-icon">
+                                          <img src="assets/svgs/arrow-icon.svg" /> 
+                                        </span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="twin-body">
+                                {% if twin.matching_books and twin.matching_books|length > 0 %}
+                                <div class="matching-books-carousel">
+                                    <button class="carousel-btn prev" aria-label="Previous books" data-direction="-1">‹</button>
+                                    <div class="books-scroll d-flex " data-scrollable>
+                                        {% for book in twin.matching_books %}
+                                        <div class="book-item">
+                                            <div class="book-cover">
+                                                <span class="card-icon-carousel">
+                                                {% if book.match_type == 'crowned' %}
+                                                👑
+                                                  {% elif book.match_type == 'loved' %}
+                                                  ❤️
+                                                   {% else %}
+                                                   🖤
+                                                   {% endif %}
+                                                </span>
+                                                <img src="{{ book.cover_image }}" alt="{{ book.title }}">
+                                            </div>
+                                            <div class="book-match-label">
+                                                {% if book.match_type == 'crowned' %}
+                                                Crowned by both
+                                                {% elif book.match_type == 'loved' %}
+                                                Loved by both
+                                                {% else %}
+                                                Dislike by both
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                    <button class="carousel-btn next" aria-label="Next books" data-direction="1">›</button>
+                                </div>
+                                {% else %}
+                                <div class="book-placeholder">
+                                    <div class="placeholder-box"></div>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button class="btn btn-outline-secondary show-more-btn" id="toggleTwinsBtn" data-expanded="false">Show more</button>
+                    </div>
+                </div>
+
+                <!-- What Your Book Twins Love Section -->
+                <div class="twins-love-section">
+                    <h2 class="section-title mb-4">What do your Book Twins love?</h2>
+                    <div class="books-grid">
+                        {% for book in recommended_books %}
+                        <div class="book-card">
+                            <div class="book-cover-wrapper">
+                                <img src="{{ book.cover_image }}" alt="{{ book.title }}" class="book-cover-img">
+                            </div>
+                            <div class="book-info">
+                                <p class="book-crowns">
+                                    Crowned by {{ book.crowned_by_count }} Book Twin{% if book.crowned_by_count != 1 %}s{% endif %}
+                                </p>
+                                <button class="btn  btn-sm add-tbr-btn">
+                                    + Add TBR
+                                    <span class="dropdown-arrow">
+                                         <img src="assets/svgs/arrow-icon.svg" /> 
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggleBtn = document.getElementById('toggleTwinsBtn');
+            const hiddenTwins = Array.from(document.querySelectorAll('.twin-hidden'));
+            const twinToggles = Array.from(document.querySelectorAll('.twin-toggle'));
+            const sidebar = document.getElementById('sidebar');
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            const sidebarClose = document.querySelector('.sidebar-close');
+            const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+            const navRail = document.querySelector('.nav-rail');
+
+            if (hiddenTwins.length === 0 && toggleBtn) {
+                toggleBtn.style.display = 'none';
+            }
+
+            toggleBtn?.addEventListener('click', () => {
+                const expanded = toggleBtn.getAttribute('data-expanded') === 'true';
+                hiddenTwins.forEach(card => card.classList.toggle('twin-hidden', expanded));
+                toggleBtn.textContent = expanded ? 'Show more' : 'Show less';
+                toggleBtn.setAttribute('data-expanded', (!expanded).toString());
+            });
+
+            document.querySelectorAll('.matching-books-carousel').forEach(carousel => {
+                const scrollArea = carousel.querySelector('[data-scrollable]');
+                const step = () => Math.max(carousel.clientWidth * 0.6, 200);
+
+                carousel.querySelectorAll('.carousel-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const direction = Number(btn.dataset.direction) || 0;
+                        scrollArea.scrollBy({ left: step() * direction, behavior: 'smooth' });
+                    });
+                });
+            });
+
+            twinToggles.forEach(toggle => {
+                toggle.addEventListener('click', () => {
+                    const card = toggle.closest('.book-twin-card');
+                    const body = card?.querySelector('.twin-body');
+                    const icon = toggle.querySelector('.twin-toggle-icon');
+                    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+
+                    if (body) {
+                        body.classList.toggle('collapsed', expanded);
+                    }
+                    toggle.setAttribute('aria-expanded', (!expanded).toString());
+                    
+                });
+            });
+
+            sidebarToggle?.addEventListener('click', () => {
+                sidebar?.classList.add('sidebar-open');
+                navRail?.classList.add('nav-rail-open');
+                sidebarBackdrop?.classList.add('backdrop-show');
+            });
+
+            sidebarClose?.addEventListener('click', () => {
+                sidebar?.classList.remove('sidebar-open');
+                navRail?.classList.remove('nav-rail-open');
+                sidebarBackdrop?.classList.remove('backdrop-show');
+            });
+
+            sidebarBackdrop?.addEventListener('click', () => {
+                sidebar?.classList.remove('sidebar-open');
+                navRail?.classList.remove('nav-rail-open');
+                sidebarBackdrop?.classList.remove('backdrop-show');
+            });
+        });
+    </script>
+</body>
+</html>
+
